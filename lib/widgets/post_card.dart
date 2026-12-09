@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
+import '../screens/detail_screen.dart';
 import 'custom_text.dart';
 
 class PostCard extends StatelessWidget {
@@ -33,143 +34,162 @@ class PostCard extends StatelessWidget {
       elevation: 1,
       color: Colors.white,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
-      child: Padding(
-        padding: EdgeInsets.all(12.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                CircleAvatar(
-                  radius: 22.r,
-                  backgroundColor: fbLightPrimary,
-                  child: Text(
-                    userName.isEmpty ? '?' : userName[0].toUpperCase(),
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 18.sp,
-                    ),
-                  ),
-                ),
-                SizedBox(width: 10.w),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CustomText(
-                        text: userName,
-                        fontSize: 15.sp,
-                        color: Colors.black,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => DetailScreen(
+              userName: userName,
+              postContent: postContent,
+              date: date,
+              numOfLikes: numOfLikes,
+              imageUrl: imageUrl,
+              imageAsset: imageAsset,
+            ),
+          ),
+        ),
+        child: Padding(
+          padding: EdgeInsets.all(12.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  CircleAvatar(
+                    radius: 22.r,
+                    backgroundColor: fbLightPrimary,
+                    child: Text(
+                      userName.isEmpty ? '?' : userName[0].toUpperCase(),
+                      style: TextStyle(
+                        color: Colors.white,
                         fontWeight: FontWeight.bold,
+                        fontSize: 18.sp,
                       ),
-                      Row(
-                        children: [
-                          CustomText(
-                            text: date,
-                            fontSize: 12.sp,
-                            color: Colors.grey,
-                          ),
-                          SizedBox(width: 5.w),
-                          Icon(Icons.public, size: 14.sp, color: Colors.grey),
-                        ],
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-                IconButton(
-                  tooltip: 'More options',
-                  onPressed: () {},
-                  icon: const Icon(Icons.more_horiz),
-                ),
+                  SizedBox(width: 10.w),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CustomText(
+                          text: userName,
+                          fontSize: 15.sp,
+                          color: Colors.black,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        Row(
+                          children: [
+                            CustomText(
+                              text: date,
+                              fontSize: 12.sp,
+                              color: Colors.grey,
+                            ),
+                            SizedBox(width: 5.w),
+                            Icon(Icons.public, size: 14.sp, color: Colors.grey),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'More options',
+                    onPressed: () {},
+                    icon: const Icon(Icons.more_horiz),
+                  ),
+                ],
+              ),
+              SizedBox(height: 10.h),
+              CustomText(
+                text: postContent,
+                fontSize: 14.sp,
+                color: Colors.black,
+              ),
+              if (hasImage) ...[
+                SizedBox(height: 12.h),
+                _PostImage(imageUrl: imageUrl, imageAsset: imageAsset),
               ],
-            ),
-            SizedBox(height: 10.h),
-            CustomText(text: postContent, fontSize: 14.sp, color: Colors.black),
-            if (hasImage) ...[
-              SizedBox(height: 12.h),
-              _PostImage(imageUrl: imageUrl, imageAsset: imageAsset),
+              SizedBox(height: 10.h),
+              Row(
+                children: [
+                  Icon(Icons.thumb_up, size: 18.sp, color: fbDarkPrimary),
+                  SizedBox(width: 6.w),
+                  CustomText(
+                    text: '$numOfLikes',
+                    fontSize: 13.sp,
+                    color: fbDarkPrimary,
+                  ),
+                  const Spacer(),
+                  CustomText(
+                    text: '$numOfComments comments',
+                    fontSize: 12.sp,
+                    color: Colors.grey.shade700,
+                  ),
+                ],
+              ),
+              Divider(height: 18.h),
+              Row(
+                children: [
+                  Expanded(
+                    child: _PostActionButton(
+                      icon: Icons.thumb_up_outlined,
+                      label: 'Like',
+                      onPressed: () {},
+                    ),
+                  ),
+                  Expanded(
+                    child: _PostActionButton(
+                      icon: Icons.mode_comment_outlined,
+                      label: 'Comment',
+                      onPressed: () {},
+                    ),
+                  ),
+                  Expanded(
+                    child: _PostActionButton(
+                      icon: Icons.share_outlined,
+                      label: 'Share',
+                      onPressed: () {},
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 8.h),
+              Row(
+                children: [
+                  CircleAvatar(
+                    radius: 16.r,
+                    backgroundColor: Colors.grey.shade300,
+                    child: Icon(Icons.person, size: 18.sp, color: Colors.white),
+                  ),
+                  SizedBox(width: 8.w),
+                  Expanded(
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 12.w,
+                        vertical: 9.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade100,
+                        borderRadius: BorderRadius.circular(20.r),
+                      ),
+                      child: CustomText(
+                        text: 'Write a comment...',
+                        fontSize: 12.sp,
+                        color: Colors.grey,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 8.h),
+              CustomText(
+                text: 'View comments',
+                fontSize: 13.sp,
+                color: Colors.black,
+                fontWeight: FontWeight.bold,
+              ),
             ],
-            SizedBox(height: 10.h),
-            Row(
-              children: [
-                Icon(Icons.thumb_up, size: 18.sp, color: fbDarkPrimary),
-                SizedBox(width: 6.w),
-                CustomText(
-                  text: '$numOfLikes',
-                  fontSize: 13.sp,
-                  color: fbDarkPrimary,
-                ),
-                const Spacer(),
-                CustomText(
-                  text: '$numOfComments comments',
-                  fontSize: 12.sp,
-                  color: Colors.grey.shade700,
-                ),
-              ],
-            ),
-            Divider(height: 18.h),
-            Row(
-              children: [
-                Expanded(
-                  child: _PostActionButton(
-                    icon: Icons.thumb_up_outlined,
-                    label: 'Like',
-                    onPressed: () {},
-                  ),
-                ),
-                Expanded(
-                  child: _PostActionButton(
-                    icon: Icons.mode_comment_outlined,
-                    label: 'Comment',
-                    onPressed: () {},
-                  ),
-                ),
-                Expanded(
-                  child: _PostActionButton(
-                    icon: Icons.share_outlined,
-                    label: 'Share',
-                    onPressed: () {},
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: 8.h),
-            Row(
-              children: [
-                CircleAvatar(
-                  radius: 16.r,
-                  backgroundColor: Colors.grey.shade300,
-                  child: Icon(Icons.person, size: 18.sp, color: Colors.white),
-                ),
-                SizedBox(width: 8.w),
-                Expanded(
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 12.w,
-                      vertical: 9.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade100,
-                      borderRadius: BorderRadius.circular(20.r),
-                    ),
-                    child: CustomText(
-                      text: 'Write a comment...',
-                      fontSize: 12.sp,
-                      color: Colors.grey,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: 8.h),
-            CustomText(
-              text: 'View comments',
-              fontSize: 13.sp,
-              color: Colors.black,
-              fontWeight: FontWeight.bold,
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -208,10 +228,7 @@ class _PostImage extends StatelessWidget {
                 const _ImagePlaceholder(),
           );
 
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(8.r),
-      child: image,
-    );
+    return ClipRRect(borderRadius: BorderRadius.circular(8.r), child: image);
   }
 }
 

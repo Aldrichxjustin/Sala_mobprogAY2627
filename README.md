@@ -1,4 +1,14 @@
-# sala_mobprogact2
+# SalaConnect
+
+## Lab Activity 4A: Discussion
+
+For Lab Activity 4A, I added a reusable detail screen that opens when a post
+card or notification is tapped. The detail screen displays the selected
+author, post text, date, and optional post image. Its Like button increments
+the displayed like count immediately. Notification avatars use a provided
+profile image when available and show a person icon when no profile image is
+set. I also renamed the app from its Facebook replication label to SalaConnect
+in the app title, home screen, and Android launcher label.
 
 ## Lab Activity 3: Discussion
 

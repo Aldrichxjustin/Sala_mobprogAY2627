@@ -6,11 +6,11 @@ import 'screens/home_screen.dart';
 import 'screens/newsfeed_screen.dart';
 
 void main() {
-  runApp(const RoblesFacebook());
+  runApp(const SalaConnectApp());
 }
 
-class RoblesFacebook extends StatelessWidget {
-  const RoblesFacebook({super.key});
+class SalaConnectApp extends StatelessWidget {
+  const SalaConnectApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +21,7 @@ class RoblesFacebook extends StatelessWidget {
       builder: (context, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Facebook Replication',
+          title: 'SalaConnect',
           initialRoute: '/home',
           routes: {
             '/home': (context) => const HomeScreen(),
