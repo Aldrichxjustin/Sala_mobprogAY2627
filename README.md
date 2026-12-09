@@ -1,5 +1,13 @@
 # sala_mobprogact2
 
+## Lab Activity 3: Discussion
+
+For Lab Activity 3A, I added a reusable profile screen and kept the existing news feed and notifications as part of the same app navigation. The former `NewsFeedCard` was renamed to `PostCard` and reused in both the feed and profile Posts tab. `CustomButton` centralizes outlined, text, and elevated button styles, while `CustomInfo` and `CustomInfoCard` provide the renamed reusable notification structure.
+
+The profile screen uses `TabBar` and `TabBarView` for Posts, About, and Photos. The Photos tab uses `GridView.builder` to generate a responsive photo grid from repeated image assets. News feed and notification image fields accept asset paths or network URLs; empty values use a placeholder, and failed asset/network loads also fall back to an icon or neutral container.
+
+The main challenge was preserving the existing app behavior while introducing new file names and navigation destinations. I addressed this by keeping the existing data structures and replacing only the required classes, imports, and profile page integration. The reusable widgets reduced repeated layout code and made the profile, post, and notification sections easier to maintain.
+
 A new Flutter project.
 
 ## Lab Activity 2: Discussion

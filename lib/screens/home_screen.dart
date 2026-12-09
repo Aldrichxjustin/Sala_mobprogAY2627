@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -19,8 +20,7 @@ class _HomeScreenState extends State<HomeScreen> {
   static const List<String> _titles = [
     'facebook',
     'Notifications',
-    'Friends',
-    'Menu',
+    'Profile',
   ];
 
   @override
@@ -51,8 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const [
           NewsFeedScreen(),
           NotificationScreen(),
-          Center(child: Icon(Icons.people_outline, size: 52)),
-          Center(child: Icon(Icons.menu, size: 52)),
+          ProfileScreen(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
@@ -73,12 +72,8 @@ class _HomeScreenState extends State<HomeScreen> {
             label: 'Notifications',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.people),
-            label: 'Friends',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.menu),
-            label: 'Menu',
+            icon: Icon(Icons.person),
+            label: 'Profile',
           ),
         ],
         selectedItemColor: fbPrimary,
